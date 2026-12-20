@@ -11,6 +11,11 @@ Keep the brand. Fix the noise. Ship the smallest meaningful change.
 [![GitHub forks](https://img.shields.io/github/forks/ygorxwzs-ui/ai-unslop?style=flat&color=6366f1)](https://github.com/ygorxwzs-ui/ai-unslop/forks)
 [![Last commit](https://img.shields.io/github/last-commit/ygorxwzs-ui/ai-unslop?style=flat&color=10b981)](https://github.com/ygorxwzs-ui/ai-unslop/commits/main/)
 [![Open issues](https://img.shields.io/github/issues/ygorxwzs-ui/ai-unslop?style=flat&color=0ea5e9)](https://github.com/ygorxwzs-ui/ai-unslop/issues)
+[![tests](https://github.com/ygorxwzs-ui/ai-unslop/actions/workflows/test.yml/badge.svg)](https://github.com/ygorxwzs-ui/ai-unslop/actions/workflows/test.yml)
+![License MIT](https://img.shields.io/badge/license-MIT-a21336?style=flat)
+![Agent Skills](https://img.shields.io/badge/Agent%20Skills-open%20standard-111111?style=flat)
+
+**Works with:** Claude Code · Codex · OpenCode · Hermes Agent · Cursor · GitHub Copilot · Cline · Windsurf · Gemini CLI · Amp · Goose — one `SKILL.md` folder, every harness. [Install in your agent ↓](#quick-start)
 
 [Quick start](#quick-start) &nbsp; / &nbsp; [Principles](#the-principles) &nbsp; / &nbsp; [Documentation](#documentation) &nbsp; / &nbsp; [Roadmap](#roadmap)
 
@@ -65,16 +70,23 @@ For project distribution, place it at `.opencode/skills/ai-unslop/`. Avoid diver
 
 **Works with Claude Code, Codex, OpenCode, Cursor and other Agent Skills clients.** One directory, every agent:
 
-| Agent | Global install (copy/symlink this folder to) | Project install |
+| Agent / harness | Global install (copy/symlink this folder to) | Project install |
 | --- | --- | --- |
-| Claude Code | `~/.claude/skills/ai-unslop/` | `.claude/skills/ai-unslop/` |
-| Codex | `~/.codex/skills/ai-unslop/` or `~/.agents/skills/ai-unslop/` | `.agents/skills/ai-unslop/` |
-| OpenCode | `~/.config/opencode/skills/ai-unslop/` | `.opencode/skills/ai-unslop/` |
-| Cursor / others | `~/.agents/skills/ai-unslop/` | `.agents/skills/ai-unslop/` |
+| [**Claude Code**](https://docs.anthropic.com/en/docs/claude-code/skills) | `~/.claude/skills/ai-unslop/` | `.claude/skills/ai-unslop/` |
+| [**Codex**](https://developers.openai.com/codex/skills) | `~/.agents/skills/ai-unslop/` (also `~/.codex/skills/`) | `.agents/skills/ai-unslop/` |
+| [**OpenCode**](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/ai-unslop/` | `.opencode/skills/ai-unslop/` |
+| [**Hermes Agent**](https://hermesagent.com/docs/user-guide/features/skills) | `~/.hermes/skills/ai-unslop/` (or add `~/.agents/skills` as `external_dirs`) | `.hermes/skills/ai-unslop/` · `.agents/skills/ai-unslop/` |
+| [**Cursor**](https://docs.cursor.com/context/skills) | `~/.cursor/skills/ai-unslop/` or `~/.agents/skills/ai-unslop/` | `.cursor/skills/ai-unslop/` · `.agents/skills/ai-unslop/` |
+| [**GitHub Copilot**](https://code.visualstudio.com/docs/agent-customization/agent-skills) (VS Code / CLI / app) | `~/.copilot/skills/ai-unslop/` or `~/.agents/skills/ai-unslop/` | `.github/skills/ai-unslop/` |
+| [**Cline**](https://docs.cline.bot/customization/skills) | `~/.cline/skills/ai-unslop/` | `.cline/skills/ai-unslop/` (also read from `.claude/skills/`) |
+| [**Windsurf**](https://docs.windsurf.com/windsurf/cascade/skills) | `~/.codeium/windsurf/skills/ai-unslop/` | `.windsurf/skills/ai-unslop/` |
+| [**Gemini CLI**](https://geminicli.com/docs/cli/skills/) | `~/.gemini/skills/ai-unslop/` or `~/.agents/skills/ai-unslop/` | `.gemini/skills/ai-unslop/` · `.agents/skills/ai-unslop/` |
+| **Amp, Goose, Pi, Zed & 40+ via Skills CLI** | `~/.agents/skills/ai-unslop/` | `.agents/skills/ai-unslop/` |
 
 The Skills CLI can also target a specific agent, e.g.
 `npx skills add ygorxwzs-ui/ai-unslop --skill ai-unslop --agent claude-code -g -y`
-(replace `claude-code` with `codex`, `cursor`, `opencode`, …).
+(replace `claude-code` with `codex`, `opencode`, `hermes-agent`, `cursor`, `github-copilot`, `cline`, `gemini-cli`, `goose`, …).
+Paths follow each harness's documented Agent Skills locations; when in doubt, `~/.agents/skills/` is the shared denominator most clients read.
 
 In OpenCode, mention `@ai-unslop` or explicitly ask to load `ai-unslop`. If it is not listed yet, use `/reload`. The technical ID is lowercase; the editorial name is **AI-Unslop**.
 
@@ -88,6 +100,15 @@ python scripts/audit.py src --json   # for automation
 ```
 
 Signals are prompts to look, not verdicts — confirm each against the brand and the real interface.
+
+```console
+$ python scripts/audit.py src/styles.css
+src/styles.css:42 [warn] (#11) Gradiente roxo/azul: cor é identidade ou template? (preserve se for da marca)
+src/styles.css:87 [warn] (#13) Glassmorphism (backdrop blur): comunica estado/identidade ou só decora?
+src/styles.css:120 [warn] (#05) !important: sinal de tokens competindo — resolva na fonte (05)
+
+3 sinal(is). Confira cada um contra a marca e o contexto antes de mexer — sinal não é veredito.
+```
 
 ### 3. Give it a target
 
