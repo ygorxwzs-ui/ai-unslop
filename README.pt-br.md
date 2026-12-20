@@ -126,6 +126,7 @@ Entender -> Inspecionar -> Observar -> Triar -> Refinar -> Verificar
 | [references/implementation.md](references/implementation.md) | Receitas adaptáveis de semântica, CSS e estados. |
 | [references/verification.md](references/verification.md) | Checklist de entrega e cenários de avaliação. |
 | [references/sources.md](references/sources.md) | Referências de pesquisa e distinção padrões/heurísticas. |
+| [references/slop-signals.md](references/slop-signals.md) | Catálogo de feedback público: sinal × quando não é slop × menor correção. |
 | [scripts/audit.py](scripts/audit.py) | Scanner estático (só stdlib) de sinais de slop, mapeados aos princípios. |
 | [examples/bad-ui](examples/bad-ui) | Exemplo ruim rodável — `python scripts/audit.py examples/bad-ui`. |
 | [tests/test_audit.py](tests/test_audit.py) | Testes do scanner (`python -m unittest discover tests`). |
@@ -150,6 +151,7 @@ Mantenha o ponto de entrada conciso e o detalhe nas referências. Antes de publi
 <details>
 <summary><strong>Histórico de versões</strong></summary>
 
+- **1.1.1 - 2026-12-20:** `references/slop-signals.md` baseado em feedback público + fontes S14–S19; scanner ganha sinais de texto em gradiente, classes de gradiente Tailwind, buzzwords/stats, numeração decorativa e movimento decorativo (com testes).
 - **1.1.0 - 2026-12-20:** scanner estático (`scripts/audit.py`) com testes; instalação multi-agente (Claude Code, Codex, OpenCode, Hermes, Cursor, Copilot…); metadados `agents/openai.yaml`; licença MIT; passo de quick scan e prompts bilíngues no SKILL.md; banners e READMEs em EN/PT-BR/ES.
 - **1.0.2 - 2026-11-10:** orientações sobre overboxing, densidade de informação, alinhamento estrutural/imagético e seleção de texto; checagens proporcionais de CTA; salvaguardas para anotação de capturas; onze cenários comportamentais de avaliação.
 - **1.0.1 - 2026-11-09:** tradução completa para inglês; clareza/utilidade e acessibilidade como condições conjuntas de release; correção de atribuição de fontes; roadmap proposto.

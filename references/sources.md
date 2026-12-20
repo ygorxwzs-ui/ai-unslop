@@ -22,6 +22,21 @@ Research conducted on November 9, 2026. These links identify specifications or s
 
 Supplements: [GOV.UK - Button](https://design-system.service.gov.uk/components/button/) for action wording and hierarchy; [MDN - font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric) for tabular numerals; [OpenCode V2 - Skills](https://opencode.ai/v2/docs/skills) for installation and discovery.
 
+## AI-slop discourse (editorial, not standards)
+
+Research conducted December 2026. These catalogues document what practitioners flag as
+generated-looking defaults; none proves authorship. Signals are synthesized in
+[slop-signals.md](slop-signals.md).
+
+| ID | Source | Application |
+| --- | --- | --- |
+| S14 | [BadHTML - AI-Slop Website Design: Spot It, Then Do Not Ship It](https://badhtml.com/ai-slop-website-design/) | 30-sign catalogue; separates slop patterns from general quality defects; notes the look shifting to beige/near-black. |
+| S15 | [Undefault - The AI look: a catalogue of tells, and how to fix each one](https://undefaultstudio.com/tells) | "Signal, not verdict"; warns ban-lists just move the default; fix is deciding. |
+| S16 | [925 Studios - AI Slop Fonts and Gradients: The Tells That Give Away AI Design](https://www.925studios.co/blog/ai-slop-design-tells) | Inter + indigo-to-purple fingerprint; Tailwind `indigo-500` origin and feedback loop. |
+| S17 | [Ghulam Qadir - AI Design Slop: Why Every AI-Built Site Looks the Same](https://ghulamqadir.me/blog/ai-design-slop) | Counts Adrian Krebs's scan of 1,590 Show HN pages (dark theme 34%, gradients 27%, icon-card grids 22%); median-output mechanism; tokens as the durable fix. |
+| S18 | [Sean Voisen - Vibe coding our way to design homogenization](https://seanvoisen.com/writing/vibe-coding-design-homogenization/) | Homogenization predates LLMs (Bootstrap/Material, IU study); fixation effect; libraries as today's vectors. |
+| S19 | [UX Smell Guide - AI Gradient Cliché](https://uxuiprinciples.com/en/tools/ux-smells/ai-gradient-cliche) | Recognition checklist and fix steps for the gradient tell; test: "does this look AI-generated?" with users. |
+
 ## Standards versus judgment
 
 Selection supplement: [MDN - ::selection](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::selection) documents highlight styling, supported properties, inheritance, accessibility considerations, and browser limitations. Native highlight shape is not itself evidence of a layout defect.

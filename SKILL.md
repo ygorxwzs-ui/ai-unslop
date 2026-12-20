@@ -43,7 +43,7 @@ Then confirm each flagged item against the real interface (Workflow step 3) befo
 2. **Read the context.** Follow applicable AGENTS.md and DESIGN.md instructions. Inspect themes, tokens, components, fonts, icons, states, consumers, and tests before editing. Do not request credentials for a visual review.
 3. **Observe the real interface.** When browser access is available, record the route, viewport, theme, state, and before screenshots. Compare at least one narrow and one wide viewport, preferably using existing breakpoints. With screenshots or code alone, state the evidence limits.
 4. **Define the visual contract.** Record the product/primary action, what must be preserved, and reused tokens/components. Without a system, document only necessary decisions in the project's established location. The extract-design-system skill may help when available and relevant; it is not required.
-5. **Triage.** Read [the principles](references/principles.md). Mark each item as an observed issue, adequate, not applicable, or unverified. Address task blockers and accessibility before cosmetics, followed by product/hierarchy and finishing details.
+5. **Triage.** Read [the principles](references/principles.md) and, when classifying generic-AI tells, [slop-signals.md](references/slop-signals.md) (signal × when it is *not* slop × smallest correction; a cluster counts, a single tell does not prove authorship). Mark each item as an observed issue, adequate, not applicable, or unverified. Address task blockers and accessibility before cosmetics, followed by product/hierarchy and finishing details.
 6. **Make the smallest complete correction.** Fix shared causes when appropriate, check affected consumers, and avoid global selectors for local defects. Consult [the recipes](references/implementation.md) only for relevant topics.
 7. **Verify.** Follow [the protocol](references/verification.md). Repeat the same states and viewports; check keyboard access, contrast, responsiveness, long content, and asynchronous states. Run relevant existing checks. Never claim a check passed without running it.
 8. **Deliver evidence.** Summarize the issue, change, files, and observed result. Separate executed checks, outstanding work, and limitations. Do not promise conversion improvements without an experiment.
@@ -98,5 +98,6 @@ Em português: “Use o ai-unslop para auditar esta tela, sem editar arquivos, e
 - [Principles: implementation, exceptions, and acceptance](references/principles.md)
 - [Adaptable HTML/CSS and state recipes](references/implementation.md)
 - [Verification and skill evaluation scenarios](references/verification.md)
+- [Slop signals: public feedback catalog with exceptions](references/slop-signals.md)
 - [Sources and recommendation limits](references/sources.md)
 - [Installation, usage, and maintenance](README.md)

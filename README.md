@@ -126,6 +126,7 @@ Understand -> Inspect -> Observe -> Triage -> Refine -> Verify
 | [references/implementation.md](references/implementation.md) | Adaptable semantic, CSS, and state recipes. |
 | [references/verification.md](references/verification.md) | Delivery checklist and agent evaluation scenarios. |
 | [references/sources.md](references/sources.md) | Research references and standards/heuristics distinction. |
+| [references/slop-signals.md](references/slop-signals.md) | Public-feedback catalogue: signal × when it is not slop × smallest correction. |
 | [scripts/audit.py](scripts/audit.py) | Stdlib-only static scanner for slop signals (mapped to principle IDs). |
 | [examples/bad-ui](examples/bad-ui) | Runnable bad example — `python scripts/audit.py examples/bad-ui`. |
 | [tests/test_audit.py](tests/test_audit.py) | Unit tests for the scanner (`python -m unittest discover tests`). |
@@ -150,6 +151,7 @@ Keep the entry point concise and detailed guidance in references. Before publica
 <details>
 <summary><strong>Version history</strong></summary>
 
+- **1.1.1 - 2026-12-20:** research-backed `references/slop-signals.md` (public feedback) + sources S14–S19; scanner gains gradient-text, Tailwind gradient classes, buzzword/vanity-stat, eyebrow-numbering and decorative-motion signals (with tests).
 - **1.1.0 - 2026-12-20:** static auditor script (`scripts/audit.py`) with unit tests; multi-agent install instructions (Claude Code, Codex, OpenCode, Hermes, Cursor, Copilot…); `agents/openai.yaml` UI metadata; MIT license; quick-scan step and bilingual example prompts in SKILL.md; banners and READMEs in EN/PT-BR/ES.
 - **1.0.2 - 2026-11-10:** added overboxing, information-density, structural/image-alignment, and text-selection guidance; proportional CTA checks; screenshot-annotation safeguards; and eleven behavioral evaluation scenarios.
 - **1.0.1 - 2026-11-09:** translated every document, prompt, comment, and UI example into English; clarified usefulness/accessibility as joint release conditions; corrected source attribution for numeric typography and CTA guidance; added a proposed improvement roadmap.
