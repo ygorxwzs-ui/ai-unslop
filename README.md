@@ -63,9 +63,33 @@ For manual installation, place the entire directory at `~/.agents/skills/ai-unsl
 
 For project distribution, place it at `.opencode/skills/ai-unslop/`. Avoid divergent versions with the same ID: project sources can override global sources. Other Agent Skills clients may use the package according to their own discovery rules.
 
+**Works with Claude Code, Codex, OpenCode, Cursor and other Agent Skills clients.** One directory, every agent:
+
+| Agent | Global install (copy/symlink this folder to) | Project install |
+| --- | --- | --- |
+| Claude Code | `~/.claude/skills/ai-unslop/` | `.claude/skills/ai-unslop/` |
+| Codex | `~/.codex/skills/ai-unslop/` or `~/.agents/skills/ai-unslop/` | `.agents/skills/ai-unslop/` |
+| OpenCode | `~/.config/opencode/skills/ai-unslop/` | `.opencode/skills/ai-unslop/` |
+| Cursor / others | `~/.agents/skills/ai-unslop/` | `.agents/skills/ai-unslop/` |
+
+The Skills CLI can also target a specific agent, e.g.
+`npx skills add ygorxwzs-ui/ai-unslop --skill ai-unslop --agent claude-code -g -y`
+(replace `claude-code` with `codex`, `cursor`, `opencode`, …).
+
 In OpenCode, mention `@ai-unslop` or explicitly ask to load `ai-unslop`. If it is not listed yet, use `/reload`. The technical ID is lowercase; the editorial name is **AI-Unslop**.
 
-### 2. Give it a target
+### 2. (Optional) Run the static scanner first
+
+A stdlib-only script flags common slop signals (purple gradients, glassmorphism, emoji-as-icons, `!important`, inline styles…) mapped to principle IDs:
+
+```sh
+python scripts/audit.py src/styles.css src/components/Hero.tsx
+python scripts/audit.py src --json   # for automation
+```
+
+Signals are prompts to look, not verdicts — confirm each against the brand and the real interface.
+
+### 3. Give it a target
 
 **Audit without editing**
 
@@ -132,6 +156,8 @@ Understand -> Inspect -> Observe -> Triage -> Refine -> Verify
 | [references/implementation.md](references/implementation.md) | Adaptable semantic, CSS, and state recipes. |
 | [references/verification.md](references/verification.md) | Delivery checklist and agent evaluation scenarios. |
 | [references/sources.md](references/sources.md) | Research references and standards/heuristics distinction. |
+| [scripts/audit.py](scripts/audit.py) | Stdlib-only static scanner for slop signals (mapped to principle IDs). |
+| [tests/test_audit.py](tests/test_audit.py) | Unit tests for the scanner (`python -m unittest discover tests`). |
 
 ## Roadmap
 
@@ -153,6 +179,7 @@ Keep the entry point concise and detailed guidance in references. Before publica
 <summary><strong>Version history</strong></summary>
 
 
+- **1.1.0 - 2026-12-20:** static auditor script (`scripts/audit.py`) with unit tests; multi-agent install instructions (Claude Code, Codex, OpenCode, Cursor); `agents/openai.yaml` UI metadata; MIT license; quick-scan step and bilingual example prompts in SKILL.md.
 - **1.0.2 - 2026-11-10:** added overboxing, information-density, structural/image-alignment, and text-selection guidance; proportional CTA checks; screenshot-annotation safeguards; and eleven behavioral evaluation scenarios.
 - **1.0.1 - 2026-11-09:** translated every document, prompt, comment, and UI example into English; clarified usefulness/accessibility as joint release conditions; corrected source attribution for numeric typography and CTA guidance; added a proposed improvement roadmap.
 - **1.0.0 - 2026-11-09:** created 19 revised principles, audit/implementation instructions, recipes, acceptance criteria, references, and evaluation scenarios.

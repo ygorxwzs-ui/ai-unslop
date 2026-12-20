@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI-Unslop"
+  short_description: "Audita e refina UIs genéricas de IA preservando marca, clareza e acessibilidade."
+  default_prompt: "Use $ai-unslop para auditar esta interface sem editar arquivos e me mostre só os problemas observados, com o menor conserto para cada um."
