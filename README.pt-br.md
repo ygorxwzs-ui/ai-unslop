@@ -5,59 +5,51 @@
 [English](README.md) | **Português (Brasil)** | [Español](README.es.md)
 
 [![GitHub stars](https://img.shields.io/github/stars/ygorxwzs-ui/ai-unslop?style=flat&color=f59e0b)](https://github.com/ygorxwzs-ui/ai-unslop/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/ygorxwzs-ui/ai-unslop?style=flat&color=6366f1)](https://github.com/ygorxwzs-ui/ai-unslop/forks)
-[![Last commit](https://img.shields.io/github/last-commit/ygorxwzs-ui/ai-unslop?style=flat&color=10b981)](https://github.com/ygorxwzs-ui/ai-unslop/commits/main/)
-[![Open issues](https://img.shields.io/github/issues/ygorxwzs-ui/ai-unslop?style=flat&color=0ea5e9)](https://github.com/ygorxwzs-ui/ai-unslop/issues)
 [![tests](https://github.com/ygorxwzs-ui/ai-unslop/actions/workflows/test.yml/badge.svg)](https://github.com/ygorxwzs-ui/ai-unslop/actions/workflows/test.yml)
 ![License MIT](https://img.shields.io/badge/license-MIT-a21336?style=flat)
 ![Agent Skills](https://img.shields.io/badge/Agent%20Skills-open%20standard-111111?style=flat)
-
-**Funciona com:** Claude Code · Codex · OpenCode · Hermes Agent · Cursor · GitHub Copilot · Cline · Windsurf · Gemini CLI · Amp · Goose — uma pasta `SKILL.md`, todos os harnesses. [Instalar no seu agente ↓](#início-rápido)
 
 </div>
 
 ---
 
-## O que faz
+## Veja funcionando (30 segundos)
 
-O AI-Unslop ajuda agentes de código a auditar e refinar interfaces com cara de template de IA, sem trocar um template por outro. Prioriza clareza do produto, acessibilidade e o design system que você já tem.
+Uma pasta de skill para todos os agentes — Claude Code, Codex, OpenCode, Hermes, Cursor, Copilot, Cline, Windsurf, Gemini CLI, Amp, Goose. Audita interfaces genéricas de IA e corrige o ruído **sem trocar sua marca nem um template por outro**.
 
-| Em vez de | Busque |
-| --- | --- |
-| Badges vazios e promessas vagas | Copy específica e informação verificável |
-| Mockups decorativos escondendo o recurso | Visão clara do produto real |
-| Todo card e botão competindo | Hierarquia intencional e ação primária clara |
-| Caixas dentro de caixas e CTAs enormes | Limites com propósito, proporções naturais, grupos por espaçamento |
-| Seções altas com quase nada a dizer | Espaçamento proporcional ao conteúdo, informação útil e verificada |
-| Rótulos e links flutuando sem alinhamento | Âncoras de coluna compartilhadas, grupos coerentes, espaçamento consistente |
-| Fontes, ícones e espaçamentos aleatórios | Tokens e componentes existentes e consistentes |
-| Cliques silenciosos e skeletons eternos | Estados honestos de carregamento, sucesso e recuperação |
+O scanner incluído (só biblioteca padrão) sinaliza padrões de slop mapeados aos IDs dos princípios:
 
-**Não é rebrand. Não é framework de UI. Não é removedor automático de classes.**
+```console
+$ python scripts/audit.py examples/bad-ui
+examples/bad-ui/index.html:6 [warn] (#12) Emoji presente: se for ícone de UI, troque por ícone consistente da família (12)
+examples/bad-ui/styles.css:3 [warn] (#11) Gradiente roxo/azul: cor é identidade ou template? (preserve se for da marca)
+examples/bad-ui/styles.css:9 [warn] (#13) Glassmorphism (backdrop blur): comunica estado/identidade ou só decora?
+examples/bad-ui/styles.css:13 [info] (#05) Fonte genérica como única definição: existe token/tipografia do produto? (05)
+examples/bad-ui/styles.css:10 [info] (#14) Radius pill/full: harmonia com o raio interno do contêiner? (14)
+examples/bad-ui/styles.css:13 [warn] (#05) !important: sinal de tokens competindo — resolva na fonte (05)
+
+6 sinal(is). Confira cada um contra a marca e o contexto antes de mexer — sinal não é veredito.
+```
+
+Experimente: `python scripts/audit.py examples/bad-ui` — sinais são convites para olhar, não vereditos.
 
 ## Início rápido
 
-### 1. Instale a skill
-
-Com a [Skills CLI](https://github.com/vercel-labs/skills) (Node.js 22.20+):
+**1. Instale (um comando, Node.js 22.20+):**
 
 ```sh
 npx skills add ygorxwzs-ui/ai-unslop
 ```
 
-Global no OpenCode, sem prompts interativos:
+Global no OpenCode, sem prompts: `npx skills add ygorxwzs-ui/ai-unslop --skill ai-unslop --agent opencode -g -y`
+Sem pacote npm, chave de API ou servidor MCP. `-g` = disponível em todos os projetos.
 
-```sh
-npx skills add ygorxwzs-ui/ai-unslop --skill ai-unslop --agent opencode -g -y
-```
+<details>
+<summary><strong>Outros agentes &amp; instalação manual (caminhos por harness)</strong></summary>
 
-Para ver as skills disponíveis sem instalar: `npx skills add ygorxwzs-ui/ai-unslop --list`
+Copie/vincule esta pasta ao diretório de skills do seu agente:
 
-Sem pacote npm, sem chave de API, sem servidor MCP. O CLI baixa a skill deste repositório. O escopo padrão é o projeto atual; `-g` deixa disponível em todos os projetos.
-
-Instalação manual — coloque a pasta inteira no diretório de skills do seu agente:
-
-| Agente / harness | Global (copie/vincule para) | Por projeto |
+| Agente / harness | Global | Por projeto |
 | --- | --- | --- |
 | [Claude Code](https://docs.anthropic.com/en/docs/claude-code/skills) | `~/.claude/skills/ai-unslop/` | `.claude/skills/ai-unslop/` |
 | [Codex](https://developers.openai.com/codex/skills) | `~/.agents/skills/ai-unslop/` (ou `~/.codex/skills/`) | `.agents/skills/ai-unslop/` |
@@ -65,7 +57,7 @@ Instalação manual — coloque a pasta inteira no diretório de skills do seu a
 | [Hermes Agent](https://hermesagent.com/docs/user-guide/features/skills) | `~/.hermes/skills/ai-unslop/` (ou adicione `~/.agents/skills` em `external_dirs`) | `.hermes/skills/ai-unslop/` · `.agents/skills/ai-unslop/` |
 | [Cursor](https://docs.cursor.com/context/skills) | `~/.cursor/skills/ai-unslop/` ou `~/.agents/skills/ai-unslop/` | `.cursor/skills/ai-unslop/` · `.agents/skills/ai-unslop/` |
 | [GitHub Copilot](https://code.visualstudio.com/docs/agent-customization/agent-skills) (VS Code / CLI / app) | `~/.copilot/skills/ai-unslop/` ou `~/.agents/skills/ai-unslop/` | `.github/skills/ai-unslop/` |
-| [Cline](https://docs.cline.bot/customization/skills) | `~/.cline/skills/ai-unslop/` | `.cline/skills/ai-unslop/` (também lê de `.claude/skills/`) |
+| [Cline](https://docs.cline.bot/customization/skills) | `~/.cline/skills/ai-unslop/` | `.cline/skills/ai-unslop/` (também lê `.claude/skills/`) |
 | [Windsurf](https://docs.windsurf.com/windsurf/cascade/skills) | `~/.codeium/windsurf/skills/ai-unslop/` | `.windsurf/skills/ai-unslop/` |
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.gemini/skills/ai-unslop/` ou `~/.agents/skills/ai-unslop/` | `.gemini/skills/ai-unslop/` · `.agents/skills/ai-unslop/` |
 | **Amp, Goose, Pi, Zed e 40+ via Skills CLI** | `~/.agents/skills/ai-unslop/` | `.agents/skills/ai-unslop/` |
@@ -73,39 +65,16 @@ Instalação manual — coloque a pasta inteira no diretório de skills do seu a
 O Skills CLI também mira um agente específico, ex.:
 `npx skills add ygorxwzs-ui/ai-unslop --skill ai-unslop --agent claude-code -g -y`
 (troque `claude-code` por `codex`, `opencode`, `hermes-agent`, `cursor`, `github-copilot`, `cline`, `gemini-cli`, `goose`, …).
+Na dúvida, `~/.agents/skills/` é o denominador comum que a maioria dos clientes lê. No OpenCode, mencione `@ai-unslop` ou rode `/reload` se não aparecer.
 
-No OpenCode, mencione `@ai-unslop` ou peça para carregar `ai-unslop`. Se não aparecer, use `/reload`.
+</details>
 
-### 2. (Opcional) Rode o scanner estático primeiro
-
-Um script só com a biblioteca padrão sinaliza padrões comuns de “slop” (gradiente roxo, glassmorphism, emoji como ícone, `!important`, estilos inline…) mapeados aos IDs dos princípios:
-
-```sh
-python scripts/audit.py src/styles.css src/components/Hero.tsx
-python scripts/audit.py src --json   # para automação
-```
-
-```console
-$ python scripts/audit.py src/styles.css
-src/styles.css:42 [warn] (#11) Gradiente roxo/azul: cor é identidade ou template? (preserve se for da marca)
-src/styles.css:87 [warn] (#13) Glassmorphism (backdrop blur): comunica estado/identidade ou só decora?
-src/styles.css:120 [warn] (#05) !important: sinal de tokens competindo — resolva na fonte (05)
-
-3 sinal(is). Confira cada um contra a marca e o contexto antes de mexer — sinal não é veredito.
-```
-
-Sinais são convites para olhar, não vereditos — confirme cada um na interface real.
-
-### 3. Dê um alvo
-
-**Auditar sem editar**
+**2. Dê um alvo:**
 
 ```text
 Use o @ai-unslop para auditar /pricing. Não altere arquivos.
 Reporte só problemas observados e como verificar cada correção.
 ```
-
-**Refinar um componente existente**
 
 ```text
 Aplique o @ai-unslop em ProductHero. Preserve a marca e reutilize tokens
@@ -113,16 +82,20 @@ existentes. Implemente e teste só as correções necessárias; não invente
 capturas de tela nem métricas.
 ```
 
-**Revisar uma captura com honestidade**
+## O que faz
 
-```text
-Revise esta captura com o @ai-unslop. Separe observações visuais de
-comportamento e acessibilidade que uma imagem não consegue provar.
-```
+| Em vez de | Busque |
+| --- | --- |
+| Badges vazios, mockups decorativos, cards competindo | Copy específica, produto real visível, hierarquia intencional |
+| Caixas dentro de caixas, CTAs enormes, seções vazias altas | Limites com propósito, proporções naturais, grupos por espaçamento |
+| Rótulos flutuando, fontes/ícones aleatórios | Âncoras de alinhamento, tokens e componentes existentes consistentes |
+| Cliques silenciosos, skeletons eternos | Estados honestos de carregamento, sucesso e recuperação |
 
-## Os princípios
+**Não é rebrand. Não é framework de UI. Não é removedor automático de classes.**
 
-**19 regras práticas. Nenhuma estética universal.** Cada regra tem implementação, exceções e critérios de aceite na [referência completa](references/principles.md).
+## Os 19 princípios (resumo)
+
+**19 regras práticas. Nenhuma estética universal.** Guia completo, exceções e critérios de aceite: [references/principles.md](references/principles.md).
 
 | Foco | Princípios |
 | --- | --- |
@@ -154,7 +127,9 @@ Entender -> Inspecionar -> Observar -> Triar -> Refinar -> Verificar
 | [references/verification.md](references/verification.md) | Checklist de entrega e cenários de avaliação. |
 | [references/sources.md](references/sources.md) | Referências de pesquisa e distinção padrões/heurísticas. |
 | [scripts/audit.py](scripts/audit.py) | Scanner estático (só stdlib) de sinais de slop, mapeados aos princípios. |
+| [examples/bad-ui](examples/bad-ui) | Exemplo ruim rodável — `python scripts/audit.py examples/bad-ui`. |
 | [tests/test_audit.py](tests/test_audit.py) | Testes do scanner (`python -m unittest discover tests`). |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Como contribuir (passo a passo humanizado). |
 
 ## Roadmap
 
@@ -175,7 +150,7 @@ Mantenha o ponto de entrada conciso e o detalhe nas referências. Antes de publi
 <details>
 <summary><strong>Histórico de versões</strong></summary>
 
-- **1.1.0 - 2026-12-20:** scanner estático (`scripts/audit.py`) com testes; instalação multi-agente (Claude Code, Codex, OpenCode, Hermes, Cursor, Copilot…); metadados `agents/openai.yaml`; licença MIT; passo de quick scan e prompts de exemplo bilíngues no SKILL.md; banners e READMEs em EN/PT-BR/ES.
+- **1.1.0 - 2026-12-20:** scanner estático (`scripts/audit.py`) com testes; instalação multi-agente (Claude Code, Codex, OpenCode, Hermes, Cursor, Copilot…); metadados `agents/openai.yaml`; licença MIT; passo de quick scan e prompts bilíngues no SKILL.md; banners e READMEs em EN/PT-BR/ES.
 - **1.0.2 - 2026-11-10:** orientações sobre overboxing, densidade de informação, alinhamento estrutural/imagético e seleção de texto; checagens proporcionais de CTA; salvaguardas para anotação de capturas; onze cenários comportamentais de avaliação.
 - **1.0.1 - 2026-11-09:** tradução completa para inglês; clareza/utilidade e acessibilidade como condições conjuntas de release; correção de atribuição de fontes; roadmap proposto.
 - **1.0.0 - 2026-11-09:** criação dos 19 princípios revisados, instruções de auditoria/implementação, receitas, critérios de aceite, referências e cenários de avaliação.
