@@ -1,0 +1,13 @@
+/* Exemplo propositalmente ruim — rode: python scripts/audit.py examples/bad-ui */
+.hero {
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  padding: 80px 24px;
+  text-align: center;
+}
+.card {
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(16px);
+  border-radius: 999px;
+  box-shadow: 0 20px 60px rgba(124,58,237,.35);
+}
+.btn { font-family: Inter, sans-serif; color: #fff !important; }
