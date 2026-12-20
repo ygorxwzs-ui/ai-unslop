@@ -34,6 +34,21 @@ class TestAudit(unittest.TestCase):
         code, out = run_audit(":root{--brand:#a21336} .btn{background:var(--brand);color:#fff}")
         self.assertEqual(out, [])
 
+    def test_detects_gradient_text_and_tailwind_gradient(self):
+        _, out = run_audit(".h{background-clip:text} .x{background:linear-gradient(to right,#7c3aed,#06b6d4)}", ".css")
+        self.assertTrue(any(f["principle"] == "11" for f in out))
+        _, out2 = run_audit('<div className="from-violet-600 to-indigo-500" />', ".jsx")
+        self.assertTrue(any(f["principle"] == "11" for f in out2))
+
+    def test_detects_buzzwords_and_vanity_stats_only_in_markup(self):
+        _, out = run_audit("<p>Supercharge your seamless workflow — 99.9% uptime, 24/7</p>", ".html")
+        principles = {f["principle"] for f in out}
+        self.assertIn("09", principles)
+        self.assertIn("06", principles)
+        # os mesmos textos num .css (ex.: comentários) não disparam as regras de copy
+        _, out_css = run_audit("/* seamless supercharge 99.9% */ .a{color:red}", ".css")
+        self.assertEqual([f for f in out_css if f["principle"] in ("09", "06")], [])
+
     def test_strict_exits_nonzero_on_findings(self):
         code, _ = run_audit(".x{color:red !important}", ".css", "--strict")
         self.assertEqual(code, 1)

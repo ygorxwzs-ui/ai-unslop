@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 EXTS = {".css", ".scss", ".html", ".htm", ".jsx", ".tsx", ".js", ".ts", ".vue", ".svelte"}
+MARKUP = {".html", ".htm", ".jsx", ".tsx", ".vue", ".svelte"}  # regras de copy/layout só fazem sentido aqui
 
 # (id_principio, severidade, regex, mensagem)
 RULES = [
@@ -35,6 +36,19 @@ RULES = [
      "!important: sinal de tokens competindo — resolva na fonte (05)"),
     ("17", "info", re.compile(r"style=\{\{", re.I),
      "Estilo inline em JSX: candidato a token/classe reutilizável (05/17)"),
+    # Sinais incorporados de feedback público 2025/26 (ver references/slop-signals.md)
+    ("11", "warn", re.compile(r"(background-clip\s*:\s*text|bg-clip-text\b)", re.I),
+     "Texto com gradiente: o degradê é a marca ou só decora a headline? (11)"),
+    ("11", "warn", re.compile(r"\b(?:from|via|to)-(?:violet|purple|indigo|fuchsia)-\d{2,3}\b"),
+     "Classe de gradiente roxo/azul (Tailwind): paleta da marca ou default? (11)", MARKUP),
+    ("09", "info", re.compile(r"\b(elevate|seamless|supercharge|unlock|delve|leverage|empower|revolutionize|next-generation|game-changer|eleve|desbloqueie|impulsione)\b", re.I),
+     "Buzzword de copy: troque por verbo concreto do que o produto faz (09)", MARKUP),
+    ("06", "info", re.compile(r"\b(99\.9\s?%|24/7|10k\+)\b", re.I),
+     "Stat redonda sem fonte/unidade/data: verifique ou remova (06)", MARKUP),
+    ("02", "info", re.compile(r">\s*0[1-9]\s*/"),
+     "Numeração decorativa de seção sem sequência real? (02)", MARKUP),
+    ("20", "info", re.compile(r"\b(animate-pulse|animate-ping|hover:scale-)"),
+     "Pulso/escala decorativo sem mudança de estado? (20)", MARKUP),
 ]
 
 
@@ -45,7 +59,9 @@ def scan_file(path: Path):
         return [{"file": str(path), "line": 0, "principle": "-", "severity": "error", "message": str(e)}]
     findings = []
     lines = text.splitlines()
-    for pid, sev, rx, msg in RULES:
+    for pid, sev, rx, msg, *rest in RULES:
+        if rest and rest[0] is not None and path.suffix.lower() not in rest[0]:
+            continue
         for i, line in enumerate(lines, 1):
             if rx.search(line):
                 findings.append({"file": str(path), "line": i, "principle": pid,
