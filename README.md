@@ -1,11 +1,8 @@
 <div align="center">
 
-# AI-Unslop
+<img src="assets/banner-en.png" alt="AI Unslop — Less AI noise. More actual product. By Ygor Barbosa" width="100%">
 
-### Less AI noise. More actual product.
-
-An Agent Skill for clearer interfaces, intentional hierarchy, and useful feedback.<br>
-Keep the brand. Fix the noise. Ship the smallest meaningful change.
+**English** | [Português (Brasil)](README.pt-br.md) | [Español](README.es.md)
 
 [![GitHub stars](https://img.shields.io/github/stars/ygorxwzs-ui/ai-unslop?style=flat&color=f59e0b)](https://github.com/ygorxwzs-ui/ai-unslop/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/ygorxwzs-ui/ai-unslop?style=flat&color=6366f1)](https://github.com/ygorxwzs-ui/ai-unslop/forks)
